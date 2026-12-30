@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry Desk — Never lose a customer message</title>
+<meta name="description" content="A booking and enquiry page with a working form, validation and a status dashboard for small brands.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <span class="brand">Enquiry Desk</span>
+  <span class="badge">Live demo</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>One clear form. Zero lost enquiries.</h1>
+    <p class="lead">Small brands lose work when messages scatter across DMs, comments and missed calls. This page collects every enquiry in one place, validates it, and shows it on a simple dashboard with a status you can update.</p>
+  </section>
+
+  <div class="layout">
+    <section class="card">
+      <h2>Send an enquiry</h2>
+      <form id="enquiryForm" novalidate>
+        <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Sara Khan"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>What do you need?
+          <select name="service">
+            <option>Website / landing page</option>
+            <option>WordPress + SEO</option>
+            <option>Booking page</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Budget range
+          <select name="budget">
+            <option>Not sure yet</option><option>Under $300</option>
+            <option>$300–$800</option><option>$800+</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required placeholder="What do you sell, and what is your current page missing?"></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="dash-head">
+        <h2>Dashboard</h2>
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="new">New</option>
+          <option value="replied">Replied</option>
+          <option value="booked">Booked</option>
+        </select>
+      </div>
+      <p class="counts" id="counts"></p>
+      <ul class="list" id="list"></ul>
+      <p class="note">Demo data is labelled and stored only in your browser. In production the same form posts to the Node.js API in this repo (<code>api/enquiries.js</code> / <code>server.js</code>).</p>
+    </section>
+  </div>
+</main>
+<footer>Built by <a href="https://github.com/whoisumair">Umair Saeed</a> · HTML, CSS, JavaScript + Node.js API</footer>
+<script src="app.js"></script>
+</body>
+</html>
