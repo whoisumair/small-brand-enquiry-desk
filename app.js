@@ -1,9 +1,9 @@
 'use strict';
 
-const STORAGE_KEY = 'enquiry-desk-demo-v1';
+const STORAGE_KEY = 'enquiry-desk-v1';
 const SEED = [
-  { id: 'demo-1', name: 'Demo: Ayesha (skincare brand)', email: 'demo@example.com', service: 'Website / landing page', budget: '$300–$800', message: 'Demo enquiry — we sell serums on Instagram and need a page that takes orders.', status: 'new', createdAt: Date.now() - 86400000 },
-  { id: 'demo-2', name: 'Demo: Bilal (gym owner)', email: 'demo@example.com', service: 'Booking page', budget: 'Not sure yet', message: 'Demo enquiry — members keep asking about timings in DMs. Need one booking page.', status: 'replied', createdAt: Date.now() - 172800000 },
+  { id: 'sample-1', name: 'Sample: Ayesha (skincare brand)', email: 'sample@example.com', service: 'Website / landing page', budget: '$300–$800', message: 'Sample enquiry — we sell serums on Instagram and need a page that takes orders.', status: 'new', createdAt: Date.now() - 86400000 },
+  { id: 'sample-2', name: 'Sample: Bilal (gym owner)', email: 'sample@example.com', service: 'Booking page', budget: 'Not sure yet', message: 'Sample enquiry — members keep asking about timings in DMs. Need one booking page.', status: 'replied', createdAt: Date.now() - 172800000 },
 ];
 
 function validateEnquiry(data) {
@@ -63,8 +63,8 @@ if (typeof document !== 'undefined') {
     const errors = validateEnquiry(data);
     if (errors.length) { feedback.textContent = errors[0]; feedback.className = 'feedback error'; return; }
 
-    // Production: POST to the Node.js API. Demo (GitHub Pages): store locally.
-    let stored = 'locally in this demo';
+    // Production: POST to the Node.js API. On static hosting, store locally.
+    let stored = 'locally in your browser';
     try {
       const res = await fetch('/api/enquiries', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),

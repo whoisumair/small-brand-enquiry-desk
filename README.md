@@ -2,11 +2,11 @@
 
 A booking/enquiry page for small brands that lose work when customer messages scatter across DMs, comments and missed calls.
 
-- **Live demo:** https://whoisumair.github.io/small-brand-enquiry-desk/
+- **Live:** https://whoisumair.github.io/small-brand-enquiry-desk/
 - One clear form with validation (name, email, service, budget, message)
 - Dashboard listing every enquiry with a status you can update: `new → replied → booked`
 - Status filter and live counts
-- Demo data is clearly labelled and stored only in the visitor's browser
+- Sample data is clearly labelled and stored only in the visitor's browser
 
 ## Full-stack parts
 
@@ -17,7 +17,7 @@ A booking/enquiry page for small brands that lose work when customer messages sc
 | Node.js API (no dependencies) | `server.js` — `GET/POST /api/enquiries` |
 | Vercel serverless API | `api/enquiries.js` |
 
-On GitHub Pages the form stores enquiries locally so the demo works with no backend. Deployed on Vercel (or run with `node server.js`), the same form posts to the real API. For durable storage, swap the in-memory array for PostgreSQL, MongoDB or Firebase.
+On GitHub Pages the form stores enquiries locally so the page works with no backend. Deployed on Vercel (or run with `node server.js`), the same form posts to the real API. For durable storage, swap the in-memory array for PostgreSQL, MongoDB or Firebase.
 
 ## Run and test
 
