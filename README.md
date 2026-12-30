@@ -1,3 +1,5 @@
+![Enquiry Desk](thumbnail.svg)
+
 # Small Brand Enquiry Desk
 
 A booking/enquiry page for small brands that lose work when customer messages scatter across DMs, comments and missed calls.
